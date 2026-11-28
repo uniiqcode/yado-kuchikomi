@@ -318,5 +318,40 @@
   "access": "京急の三崎口駅からバスで「浜諸磯」、降りて歩いて1分",
   "own": "",
   "link": "https://hb.afl.rakuten.co.jp/hgc/588a187b.fbe77a6d.588a187c.5359350e/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fhs%2FdQ4dX%2F%3Ff_no%3D165762"
+ },
+ {
+  "id": "nestwest",
+  "name": "ネスト・ウエストガーデン土佐",
+  "hotelNo": 75381,
+  "pref": "高知県",
+  "area": "幡多郡黒潮町入野",
+  "kind": "遍路の宿",
+  "marks": [
+   "henro"
+  ],
+  "added": "2026-11-29",
+  "lead": "37番岩本寺から38番金剛福寺へ向かう長い道の途中。入野の浜が目の前の宿",
+  "rating": {
+   "source": "楽天トラベル",
+   "score": "4.51",
+   "count": 295,
+   "checked": "2026-11-28"
+  },
+  "good": [
+   "目の前が入野の浜。朝日・夕日・星空、浜の散歩をほめる声がいちばん多い",
+   "古い建物を改装していて、掃除が行き届いて清潔",
+   "スタッフが親切。夕食・朝食は和食と洋食を選べ、館内のお菓子工房のケーキも好評",
+   "素泊まりのプランがあり、最終チェックインは21時。洗濯機は無料（乾燥機は有料）"
+  ],
+  "caveat": [
+   "隣の部屋や廊下の音が聞こえて眠れなかったという声が、2026年に3件（歩き遍路の人の声も）",
+   "季節によって虫（カメムシなど）が出る。部屋に虫取りの道具がある",
+   "エレベーターはない。お風呂は温泉ではない大浴場で、部屋から少し歩く",
+   "松の防風林で、部屋によっては海がよく見えない"
+  ],
+  "winter": "",
+  "access": "土佐くろしお鉄道の土佐入野駅から歩いて10分",
+  "own": "",
+  "link": "https://hb.afl.rakuten.co.jp/hgc/588a187b.fbe77a6d.588a187c.5359350e/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2FHOTEL%2F75381%2F75381.html&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9"
  }
 ]
