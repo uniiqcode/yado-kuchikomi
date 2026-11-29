@@ -116,6 +116,10 @@ def card(y, images):
 </article>'''
 
 
+MARKS_NOTE = "印（一人旅・温泉・食事は部屋か個室）は、クチコミと宿の紹介文から付けた目安です。はっきりしない宿には付けていません。予約の前に宿のプランで確かめてください。"
+CAND_MARKS = {"solo": "一人旅", "onsen": "温泉", "meal": "食事は部屋か個室"}
+
+
 def cand_card(c, images, yado_ids):
     r = c["rating"]
     a = c["access"]
@@ -125,6 +129,8 @@ def cand_card(c, images, yado_ids):
     if c.get("three"):
         pick = '<span class="pick three">行きたい宿の3軒</span>' + pick
     img = images.get(str(c["hotelNo"]), {})
+    marks_html = "".join(f'<span class="mark mark-{m}">{CAND_MARKS[m]}</span>' for m in c.get("marks", []) if m in CAND_MARKS)
+    marks_html = f'<p class="marks">{marks_html}</p>' if marks_html else ""
     acc = f'<span class="acc {ACCESS.get(a["mark"], "acc-q")}">{e(a["mark"])} {e(a["note"])}</span>' if a.get("note") else ""
     rv = c.get("review")
     if rv:
@@ -143,6 +149,7 @@ def cand_card(c, images, yado_ids):
   {pick}
   <h3 class="cn">{e(c["name"])}</h3>
   <p class="cw">{e(c["place"])}</p>
+  {marks_html}
   {photo(c["hotelNo"], c["name"], images)}
   <p class="cr">{e(c["lead"])}</p>
   <div class="cm"><span>楽天 {e(r["score"])}（{r["count"]:,}件）</span><span>夕食 {float(r["dinner"]):.2f}</span>{acc}</div>
@@ -355,7 +362,7 @@ def build(out=os.path.join(ROOT, "_site")):
   <div class="funnel">{funnel(p["funnel"])}</div>
   <h2 class="sec" id="candidates">候補の{len(cands)}軒</h2>
   {"".join(sections)}
-  <p class="credit-note">評価・件数・夕食の点は楽天トラベルの値（{jp_date(p["checked"])}時点）。行き方の印: ○ 駅から歩ける・バスや送迎で行ける／△ 要確認／? 見つからない。Googleマップの点数は載せていません（4.0以上であることだけ確かめました）。</p>
+  <p class="credit-note">評価・件数・夕食の点は楽天トラベルの値（{jp_date(p["checked"])}時点）。行き方の印: ○ 駅から歩ける・バスや送迎で行ける／△ 要確認／? 見つからない。Googleマップの点数は載せていません（4.0以上であることだけ確かめました）。{MARKS_NOTE if any(c.get("marks") for c in cands) else ""}</p>
 </main>'''
         has_card = make_cards.card(p, os.path.join(out, p["slug"], "og.jpg")) is not None
         if has_card:   # 段ごとのカードと、それを出すだけの小さなページ（投稿にはその日の段の URL を貼る）

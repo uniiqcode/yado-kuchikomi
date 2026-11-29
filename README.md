@@ -33,3 +33,5 @@ Threads `@yado_kuchikomi` で紹介した宿を、1ページにまとめたサ�
 | `docs/seo.md` | 検索対策 |
 
 経緯と決まっていないことは `STATUS.md` を読む。
+
+県の候補の印: `data/prefs/<県>.json` の候補に `"marks": ["solo", "onsen", "meal"]`（一人旅・温泉・食事は部屋か個室）。クチコミと宿の紹介文からの目安で、はっきりしない宿には付けない。
