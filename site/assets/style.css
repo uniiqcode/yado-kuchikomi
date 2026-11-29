@@ -30,6 +30,9 @@ main{padding:14px 0 8px}
 .mark{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border-radius:999px;font-size:12px;color:#fff}
 .mark-solo{background:var(--solo)}
 .mark-henro{background:var(--henro)}
+.mark-onsen{background:#B5523B}
+.mark-meal{background:#6B5B95}
+.cand .marks{margin:2px 0 6px}
 .new{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border-radius:999px;font-size:12px;color:var(--save);border:1px solid var(--save)}
 .save{position:absolute;top:0;right:0;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
 .save[aria-pressed="true"]{border-color:var(--save);color:var(--save);background:#FDF0EE}
