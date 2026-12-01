@@ -142,5 +142,19 @@ class TestBuild(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(out, "henro", "index.html")))
 
 
+class TestXImage(unittest.TestCase):
+    def test_rows_by_stage(self):
+        import make_x_image
+        p = {"pref": "例県", "funnel": [[100, "全部"], [5, "候補"]],
+             "candidates": [{"name": "A", "three": True, "pick": True},
+                            {"name": "B", "three": True}, {"name": "C", "three": True},
+                            {"name": "D"}, {"name": "E"}]}
+        self.assertEqual([n for n, _ in make_x_image.rows(p, 2)], [100, 5])
+        self.assertEqual([n for n, _ in make_x_image.rows(p, 3)], [100, 5, 3])
+        self.assertEqual(make_x_image.rows(p, 4)[-1], (1, "決めた宿: A"))
+        self.assertEqual(make_x_image.title(p, 2), "例県 100軒から5軒へ")
+        self.assertEqual(make_x_image.title(p, 4), "例県 100軒から1軒へ")
+
+
 if __name__ == "__main__":
     unittest.main()
