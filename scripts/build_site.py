@@ -117,6 +117,11 @@ def card(y, images):
 
 
 MARKS_NOTE = "印（一人旅・温泉・食事は部屋か個室）は、クチコミと宿の紹介文から付けた目安です。はっきりしない宿には付けていません。予約の前に宿のプランで確かめてください。"
+def recent_text(r):
+    """数なら「2年以内の12件」。文字なら、そのまま（例: 「2年以内の40件以上」）"""
+    return f"2年以内の{r}件" if isinstance(r, int) else str(r)
+
+
 CAND_MARKS = {"solo": "一人旅", "onsen": "温泉", "meal": "食事は部屋か個室"}
 
 
@@ -138,7 +143,7 @@ def cand_card(c, images, yado_ids):
                        for k, f in (("一人旅", "solo"), ("冬", "winter"), ("行き方", "access")) if rv.get(f))
         review = f'''<details class="rv" open>
     <summary>クチコミのまとめ</summary>
-    <p class="src">楽天トラベルのクチコミ{rv["count"]:,}件・評価{e(rv["score"])}（{jp_date(rv["checked"])}時点）、2年以内の{rv["recent"]}件を読んで</p>
+    <p class="src">楽天トラベルのクチコミ{rv["count"]:,}件・評価{e(rv["score"])}（{jp_date(rv["checked"])}時点）、{recent_text(rv["recent"])}を読んで</p>
     <h4>良いところ</h4><ul class="good">{"".join(f"<li>{e(g)}</li>" for g in rv["good"])}</ul>
     <h4>合わない人がいそうな点</h4><ul class="caveat">{"".join(f"<li>{e(x)}</li>" for x in rv["caveat"])}</ul>
     <dl>{rows}</dl>
