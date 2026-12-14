@@ -342,7 +342,10 @@ def build(out=os.path.join(ROOT, "_site")):
         # 行きたい宿の3軒を決めたら、いちばん上にまとめる（紹介した1軒を先頭に）。残りは地域ごと
         three = sorted((c for c in cands if c.get("three")), key=lambda c: not c.get("pick"))
         if three:
+            # three_note: 3軒をどう選んだか（1軒ずつの段落）。あれば見出しのすぐ下に出す
+            note = "".join(f"<p>{e(t)}</p>" for t in p.get("three_note", []))
             sections.append(f'<h3 class="area">行きたい宿の{len(three)}軒<span>{len(three)}軒</span></h3>'
+                            + (f'<div class="threenote">{note}</div>' if note else "")
                             + "".join(cand_card(c, images, yado_ids) for c in three))
             if len(three) < len(cands):
                 sections.append(f'<h3 class="area">ほかの候補<span>{len(cands) - len(three)}軒</span></h3>')

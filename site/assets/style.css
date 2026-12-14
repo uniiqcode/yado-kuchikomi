@@ -83,6 +83,8 @@ footer a{color:var(--kaki-dark)}
 .bar{flex:none;height:24px;border-radius:4px;background:var(--kaki);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;padding-left:6px}
 .lbl{font-size:13px;line-height:1.4}
 .area{font-size:14.5px;margin:18px 0 8px;border-left:4px solid var(--kaki);padding-left:8px}
+.threenote{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 12px;font-size:14px;margin:0 0 10px}
+.threenote p{margin:8px 0}
 .area span{color:var(--sub);font-weight:400;margin-left:6px;font-size:12px}
 .cand{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .cand .cn{margin:0;font-weight:700;font-size:17px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
