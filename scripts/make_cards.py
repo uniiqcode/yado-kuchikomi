@@ -3,7 +3,8 @@
 使い方: python3 scripts/make_cards.py [出力先のフォルダ]   （build_site.py からも呼ばれる）
 - 段ごとのカード（stage）: <県>/s1/ … の小さなページが og-s1.jpg … を出す。投稿にはその日の段の URL を貼る
   （後で絞り込みが進んでも、前の投稿のカードに先の結果が出ないように）
-- 左に県の形（data/geo/<県>.json。地球地図日本（国土地理院）を加工して作成）、右に県の名前と
+- 左に県の形（data/geo/<県>.json。地球地図日本（国土地理院）を加工して作成。島の特集は島を白く、
+  まわりの陸（land）を薄く）、右に県の名前と
   「623軒 → 13軒 → 3軒 → 1軒」のような絞り込みの数（chain()）。下の帯は「宿の口コミ」
 - 背景の色は県ごと（data/prefs/<県>.json の color）
 - 楽天トラベルの写真は使わない（SNS に出るため。楽天トラベルの「ご利用上の注意」）
@@ -94,6 +95,13 @@ def card(p, out_path, stage=None):
     box_w, box_h = 430, H - 70 - 80
     s = min(box_w / bw, box_h / bh)
     ox, oy = 60 + (box_w - bw * s) / 2, 40 + (box_h - bh * s) / 2
+    if geo.get("land"):   # 島の特集: まわりの本州・四国・九州を薄く（左の枠の中だけ）
+        layer = Image.new("RGB", (W, H), bg)
+        ld = ImageDraw.Draw(layer)
+        tint = tuple(int(c + (255 - c) * 0.22) for c in bg)
+        for ring in geo["land"]:
+            ld.polygon([(ox + (x - minx) * k * s, oy + (maxy - y) * s) for x, y in ring], fill=tint)
+        img.paste(layer.crop((0, 0, 510, H - 70)), (0, 0))
     for ring in geo["rings"]:
         d.polygon([(ox + (x - minx) * k * s, oy + (maxy - y) * s) for x, y in ring], fill=(255, 255, 255))
 
