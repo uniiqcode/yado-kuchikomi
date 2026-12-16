@@ -87,7 +87,7 @@ def layout(*, site_url, title, desc, url, ja_url, depth, body, crumbs):
 {body}
 <footer>
   <div class="wrap">
-    <p>Summaries are our own words for what three or more guest reviews say (counts and ratings as of the date shown). We do not copy reviews. Ratings are from Rakuten Travel, a Japanese booking site. Prices and availability are not shown: check with the inn or your booking site.</p>
+    <p>Summaries are our own words for what three or more guest reviews say (counts and ratings as of the date shown). We do not copy reviews. Ratings are from Rakuten Travel (a Japanese booking site) or Google Maps, as shown for each inn. Prices and availability are not shown: check with the inn or your booking site.</p>
     <p>The English pages have no advertising or affiliate links. Romanised inn names are our own reading; the Japanese name is the one the inn uses.</p>
     <p><a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a></p>
     <p>Updated: {{{{UPDATED_EN}}}}</p>
@@ -97,16 +97,25 @@ def layout(*, site_url, title, desc, url, ja_url, depth, body, crumbs):
 </html>'''
 
 
-def rating_line(c):
+def rating_line(c, t):
+    """点数の出所: 英語の文を Google の日本語のクチコミで書いた宿は Google、まだの宿は楽天トラベル（2026-12-16 人の決定）"""
+    g = t.get("google")
+    if g:
+        note = f'; {e(g["note"])}' if g.get("note") else ""
+        return f'Google Maps rating {e(g["score"])} from {g["count"]:,} reviews (as of {en_date(g["checked"])}{note}).'
     rv, r = c["review"], c["rating"]
     return (f'Rakuten Travel rating {e(rv["score"])} from {rv["count"]:,} reviews, dinner {float(r["dinner"]):.2f} '
             f'(as of {en_date(rv["checked"])}).')
 
 
 def read_line(c, t):
+    g = t.get("google")
+    if g:
+        return f'We read {e(g["read"])}.'
     rv = c["review"]
     recent = t.get("recent_en") or (f'{rv["recent"]} from the last 2 years' if isinstance(rv["recent"], int) else "")
-    return f"We read the reviews, including {e(recent)}." if recent else "We read the recent reviews."
+    return (f"We read the Rakuten Travel reviews, including {e(recent)}." if recent
+            else "We read the recent Rakuten Travel reviews.")
 
 
 def inn_body(c, t, h):
@@ -146,7 +155,7 @@ def build_en(*, site_url, prefs, cand_map, today, lastmod):
   <h3 class="cn" lang="en">{e(display_name(t, c))}</h3>
   <p class="cw"><span lang="ja">{e(c["name"])}</span> · {e(t["where"])}</p>
   <p class="cr">{e(t["lead"])}</p>
-  <div class="cm"><span>{rating_line(c)}</span></div>
+  <div class="cm"><span>{rating_line(c, t)}</span></div>
   <p class="more"><a href="h{e(no)}/">Read the summary →</a></p>
 </article>''')
             sections.append(head + "".join(cards))
@@ -185,7 +194,7 @@ def build_en(*, site_url, prefs, cand_map, today, lastmod):
   <h1 class="ph1">{e(name)}</h1>
   <p class="cw"><span lang="ja">{e(c["name"])}</span> · {e(t["where"])}</p>
   <p class="cr">{e(t["lead"])}</p>
-  <p class="src">{rating_line(c)} {read_line(c, t)}</p>
+  <p class="src">{rating_line(c, t)} {read_line(c, t)}</p>
   {inn_body(c, t, "h1")}
   <p class="back"><a href="../#h{e(no)}">See all {len(cands)} inns on the {e(en["short"])} page (how we chose)</a></p>
   <p class="credit-note">We have not checked tattoo rules, payment methods or whether English is spoken. See “Before you book” on the <a href="../">{e(en["short"])} page</a>.</p>

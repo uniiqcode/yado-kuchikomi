@@ -6,7 +6,7 @@
   "intro": [
     "Most guest reviews of Japan's small inns are written in Japanese, on Japanese booking sites. We read them for you.",
     "We started from all 345 inns that Rakuten Travel (one of Japan's largest booking sites) lists on the islands of the Seto Inland Sea, leaving out Awaji Island. We kept inns with good ratings and a well-reviewed dinner, left out hotels, large and expensive places, and read the recent reviews of the 16 that were left.",
-    "For each inn you get what guests keep praising, what might not suit you, and how to get there. We summarise in our own words what three or more reviews say; we do not copy reviews."
+    "For each inn you get what guests keep praising, what might not suit you, and how to get there. We summarise in our own words what three or more reviews say; we do not copy or translate individual reviews. We are moving these English summaries to Japanese-language reviews on Google Maps; each inn shows which reviews we read."
   ],
   "funnel": [
     "Inns on the Seto Inland Sea islands on Rakuten Travel (Awaji Island excluded)",
@@ -98,22 +98,32 @@
     "178305": {
       "name": "Yuinoya MITSUBACHI",
       "where": "Ōshima Island, Imabari (Ehime)",
-      "lead": "Steps from a sandy beach. Only three groups a night, with the sound of waves and the sunrise.",
+      "lead": "Right on the beach, with only three rooms. Fall asleep to the waves; the hosts' cooking is the other reason to come.",
+      "google": {
+        "score": "4.6",
+        "count": 129,
+        "checked": "2026-12-16",
+        "note": "this includes lunch and café visitors",
+        "read": "the 12 Japanese-language reviews from overnight guests (no rating below 4 stars; only 3 are from the last 2 years, the rest from 3–6 years ago)"
+      },
       "good": [
-        "The beach is right in front. From the big upstairs windows you see the sea, fall asleep to the waves, watch the sun rise straight ahead and see the stars at night. Almost every review says so.",
-        "Only three groups a day, so it is quiet. Several guests had the inn to themselves.",
-        "Careful, tasty cooking: seafood, sea-bream rice or mixed rice, a gentle breakfast. Meals are in a large tatami room, separated from other guests.",
-        "The owners are warm and help with sightseeing and cycling plans.",
-        "An old building, nicely renovated and clean.",
-        "In summer you can swim at the shallow beach in front and use the shower. Toys for children, good for families."
+        "The sea is right outside. Almost every guest mentions hearing the waves from the room, and watching the calm water — and big ships passing — from the window.",
+        "Dinner and breakfast are carefully made, tasty and generous: sashimi, teppanyaki, fried dishes, hot pot, sea-bream rice. Nearly every review praises the food.",
+        "Only three groups a night, so it is quiet. Several guests had the inn to themselves.",
+        "The young couple who run it are warm and attentive, and guests with babies and small children felt especially well looked after.",
+        "Spacious tatami rooms; some were made by joining two rooms into one, with chairs by the window.",
+        "The baths are private: you book a time at check-in and use one by yourselves.",
+        "Good with small children: tatami everywhere, picture books, building blocks and board games.",
+        "Clean and well kept, guests say."
       ],
       "caveat": [
-        "No toilet or bath in the rooms; they are shared (the shared toilet has a bidet seat).",
-        "You lay out your own futon. Guests suggest bringing your own toiletries.",
-        "No 1- or 2-star reviews; one 3-star (2022)."
+        "No toilet or bath in the rooms; they are on the same floor, shared by up to three groups (two reviews say so).",
+        "You lay out your own futon (two reviews).",
+        "A simple, homely inn rather than a luxury stay.",
+        "By day it is also a café serving lunch (re-opened in July 2026), so other visitors come and go at lunchtime."
       ],
-      "solo": "Few solo reviews (one in the last 2 years: happy with the quality and amount of food).",
-      "access": "Minamiura, Yoshiumi, Ōshima. About 5 minutes from the Ōshima-minami exit of the Shimanami Kaido, about 30 minutes by car from Imabari Station. Easiest by car."
+      "solo": "Most reviews are from couples and families; one solo guest also enjoyed the sound of the waves.",
+      "access": "Minamiura, Yoshiumi, Ōshima (Shimanami Kaido). Guests combined it with Kirōsan Observatory and cycling. Bicycles can be parked at the entrance. Easiest by car or bicycle."
     },
     "30920": {
       "name": "Setouchisō",
