@@ -5,6 +5,9 @@
 - 県のページ（<slug>/index.html）: どうやって探したか（絞り込みの段）と、候補の宿（data/prefs/<slug>.json）。
   候補の一覧は #candidates で直接開ける（Threads から「候補の宿」へすぐ飛ばすため）
 - 遍路宿のページ（henro/index.html）: 紹介した遍路宿
+- 宿ごとのページ（検索対策。宿の名前で探す人のため）:
+  - クチコミのまとめがある候補の宿 → <slug>/h<hotelNo>/index.html（同じ宿が2つの県にあれば、先に調べた県に1つだけ）
+  - 紹介した宿のうち、候補のページが無い宿（遍路宿・初めのころの宿）→ yado/<id>/index.html
 - 県のページの共有カード（<slug>/og.jpg）は scripts/make_cards.py（Pillow と Noto CJK が無ければ共通の絵）
 - 宿の写真は data/rakuten.json（scripts/fetch_images.py が楽天トラベルの API で取った URL）。左下に楽天トラベルのクレジット
 - 一覧は HTML に書き込む（検索対策。seo-uniiqcode スキルの手順2）。sitemap.xml も作る
@@ -83,7 +86,7 @@ def rakuten_link(link, fallback=""):
     return ""
 
 
-def card(y, images):
+def card(y, images, h="h2", more=""):
     marks = "".join(f'<span class="mark mark-{m}">{MARKS[m]}</span>' for m in y["marks"] if m in MARKS)
     r = y["rating"]
     rows = []
@@ -94,10 +97,11 @@ def card(y, images):
     own = f'<p class="own">{e(y["own"])}</p>' if y.get("own") else ""
     note = f'<p class="note">{e(y["note"])}</p>' if y.get("note") else ""
     img = images.get(str(y.get("hotelNo") or ""), {})
+    sub = "h4" if h == "h3" else "h3"   # 見出しの階層をそろえる
     return f'''<article class="yado" id="{e(y["id"])}" data-id="{e(y["id"])}" data-marks="{e(" ".join(y["marks"]))}" data-added="{e(y["added"])}">
   <div class="head">
     <p class="where"><span class="kind">{e(y["kind"])}</span>{e(y["pref"])}・{e(y["area"])}</p>
-    <h2>{e(y["name"])}</h2>
+    {f'<{h}>{e(y["name"])}</{h}>' if h else ""}
     <p class="marks">{marks}</p>
     <button class="save" type="button" aria-pressed="false" aria-label="{e(y["name"])}を行ってみたいに保存">行ってみたい</button>
   </div>
@@ -105,13 +109,14 @@ def card(y, images):
   <p class="lead">{e(y["lead"])}</p>
   {own}
   <p class="src">{e(r["source"])}のクチコミ{r["count"]:,}件・評価{e(r["score"])}（{jp_date(r["checked"])}時点）を読んで</p>
-  <h3>良いところ</h3>
+  <{sub}>良いところ</{sub}>
   <ul class="good">{"".join(f"<li>{e(g)}</li>" for g in y["good"])}</ul>
-  <h3>合わない人がいそうな点</h3>
+  <{sub}>合わない人がいそうな点</{sub}>
   <ul class="caveat">{"".join(f"<li>{e(c)}</li>" for c in y["caveat"])}</ul>
   <dl>{"".join(rows)}</dl>
   {note}
   {rakuten_link(y.get("link", ""), img.get("url", ""))}
+  {f'<p class="more"><a href="{e(more)}">この宿のページ →</a></p>' if more else ""}
   <p class="added">{jp_date(y["added"])}に追加</p>
 </article>'''
 
@@ -125,12 +130,12 @@ def recent_text(r):
 CAND_MARKS = {"solo": "一人旅", "onsen": "温泉", "meal": "食事は部屋か個室"}
 
 
-def cand_card(c, images, yado_ids):
+def cand_card(c, images, yado_ids, more=""):
     r = c["rating"]
     a = c["access"]
     pick = ""
     if c.get("pick") and c["pick"] in yado_ids:
-        pick = f'<a class="pick" href="../#{e(c["pick"])}">紹介した宿 → 詳しく</a>'
+        pick = f'<a class="pick" href="{e(more or "../#" + c["pick"])}">紹介した宿 → 詳しく</a>'
     if c.get("three"):
         pick = '<span class="pick three">行きたい宿の3軒</span>' + pick
     img = images.get(str(c["hotelNo"]), {})
@@ -160,16 +165,22 @@ def cand_card(c, images, yado_ids):
   <div class="cm"><span>楽天 {e(r["score"])}（{r["count"]:,}件）</span><span>夕食 {float(r["dinner"]):.2f}</span>{acc}</div>
   {review}
   {rakuten_link(c.get("link", ""), img.get("url", ""))}
+  {f'<p class="more"><a href="{e(more)}">この宿のページ →</a></p>' if more else ""}
 </article>'''
 
 
-def json_ld(name, url, items):
-    data = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "name": "宿の口コミ", "url": SITE_URL, "inLanguage": "ja"},
-        {"@type": "ItemList", "name": name, "numberOfItems": len(items),
-         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u} for i, (n, u) in enumerate(items)]},
-    ]}
-    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+def json_ld(name, url, items, crumbs=None):
+    """crumbs: パンくず [(名前, URL), ...]。トップから順に、そのページまで"""
+    graph = [{"@type": "WebSite", "name": "宿の口コミ", "url": SITE_URL, "inLanguage": "ja"}]
+    if items:
+        graph.append({"@type": "ItemList", "name": name, "numberOfItems": len(items),
+                      "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u}
+                                          for i, (n, u) in enumerate(items)]})
+    if crumbs:
+        graph.append({"@type": "BreadcrumbList",
+                      "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+                                          for i, (n, u) in enumerate(crumbs)]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
 
 
 def stage_text(p, k):
@@ -276,6 +287,108 @@ def layout(*, title, desc, url, depth, body, ld, tabs, current, og=""):
 </html>'''
 
 
+def inn_paths(prefs, items):
+    """宿ごとのページの置き場所。{hotelNo: (県のslug, 候補)}、{yadoのid: パス}。
+    候補の宿は、クチコミのまとめがあるものだけ（中身の薄いページを作らない）。同じ宿が2つの県にあれば、先に調べた県に1つだけ。
+    紹介した宿は、同じ宿の候補のページがあればそれを使い、無ければ yado/<id>/。"""
+    cand = {}
+    for p in sorted(prefs, key=lambda p: p["checked"]):
+        for c in p["candidates"]:
+            no = str(c["hotelNo"])
+            if c.get("review") and no not in cand:
+                cand[no] = (p["slug"], c)
+    yado = {}
+    for y in items:
+        no = str(y.get("hotelNo") or "")
+        yado[y["id"]] = f'{cand[no][0]}/h{no}/' if no in cand else f'yado/{y["id"]}/'
+    return cand, yado
+
+
+def review_block(rv):
+    """候補の宿のクチコミのまとめ（宿のページ用。たたまずに出す）"""
+    rows = "".join(f'<div class="row"><dt>{k}</dt><dd>{e(rv[f])}</dd></div>'
+                   for k, f in (("一人旅", "solo"), ("冬", "winter"), ("行き方", "access")) if rv.get(f))
+    good = "".join(f"<li>{e(g)}</li>" for g in rv["good"])
+    caveat = "".join(f"<li>{e(x)}</li>" for x in rv["caveat"])
+    return (f'<h2 class="sec">クチコミのまとめ</h2>\n'
+            f'  <p class="src">楽天トラベルのクチコミ{rv["count"]:,}件・評価{e(rv["score"])}'
+            f'（{jp_date(rv["checked"])}時点）、{recent_text(rv["recent"])}を読んで</p>\n'
+            f'  <h3>良いところ</h3><ul class="good">{good}</ul>\n'
+            f'  <h3>合わない人がいそうな点</h3><ul class="caveat">{caveat}</ul>\n'
+            f'  <dl>{rows}</dl>')
+
+
+def short(text, n=120):
+    return text if len(text) <= n else text[:n - 1] + "…"
+
+
+def cand_page(p, c, y, images, cand_map):
+    """候補の宿のページ（<slug>/h<hotelNo>/）。紹介した宿なら、紹介した時のまとめ（card）も出す"""
+    no = str(c["hotelNo"])
+    url = f'{SITE_URL}{p["slug"]}/h{no}/'
+    r, a, rv = c["rating"], c["access"], c["review"]
+    img = images.get(no, {})
+    marks_html = "".join(f'<span class="mark mark-{m}">{CAND_MARKS[m]}</span>' for m in c.get("marks", []) if m in CAND_MARKS)
+    marks_html = f'<p class="marks">{marks_html}</p>' if marks_html else ""
+    acc = f'<span class="acc {ACCESS.get(a["mark"], "acc-q")}">{e(a["mark"])} {e(a["note"])}</span>' if a.get("note") else ""
+    tag = ""
+    if c.get("three"):
+        tag = (f'<p><span class="pick three">{e(p["pref"])}の行きたい宿の3軒</span>'
+               + ('<span class="pick">紹介した宿</span>' if c.get("pick") else "") + "</p>")
+    if y:   # 紹介した宿: 紹介した時のまとめ（card）を本文にする。写真とまとめを2回出さない
+        main = card(y, images, h="")
+    else:
+        main = f'''{photo(no, c["name"], images)}
+  <p class="cr">{e(c["lead"])}</p>
+  <div class="cm"><span>楽天 {e(r["score"])}（{r["count"]:,}件）</span><span>夕食 {float(r["dinner"]):.2f}</span>{acc}</div>
+  {review_block(rv)}
+  {rakuten_link(c.get("link", ""), img.get("url", ""))}'''
+    sibs = [x for x in p["candidates"] if str(x["hotelNo"]) != no and str(x["hotelNo"]) in cand_map]
+    sib_html = "".join(
+        f'<li><a href="../../{cand_map[str(x["hotelNo"])][0]}/h{e(str(x["hotelNo"]))}/">{e(x["name"])}</a>（{e(x["place"])}）</li>'
+        for x in sibs)
+    sib_html = f'<h2 class="sec">{e(p["pref"])}のほかの候補</h2><ul class="sibs">{sib_html}</ul>' if sib_html else ""
+    body = f'''<main class="wrap inn">
+  <p class="crumb"><a href="../../">宿の口コミ</a> ＞ <a href="../">{e(p["pref"])}</a> ＞ {e(c["name"])}</p>
+  {tag}
+  <h1 class="ph1">{e(c["name"])}</h1>
+  <p class="cw">{e(p["pref"])}・{e(c["place"])}</p>
+  {marks_html}
+  <p class="prnote">このページには、楽天アフィリエイトの広告（PR）のリンクがあります。</p>
+  {main}
+  <p class="back"><a href="../#h{e(no)}">{e(p["pref"])}の候補{len(p["candidates"])}軒の中で見る（どうやって探したか）</a></p>
+  {sib_html}
+  <p class="credit-note">評価・件数・夕食の点は楽天トラベルの値（{jp_date(r["checked"])}時点）。料金・空室はリンク先で確かめてください。{MARKS_NOTE if c.get("marks") else ""}</p>
+</main>'''
+    title = f'{c["name"]}のクチコミまとめ｜{p["pref"]}・{c["place"]}｜宿の口コミ'
+    desc = short(f'{c["lead"]}。楽天トラベルのクチコミ{rv["count"]:,}件を読んで、良いところと合わない人がいそうな点をまとめました。')
+    crumbs = [("宿の口コミ", SITE_URL), (p["pref"], f'{SITE_URL}{p["slug"]}/'), (c["name"], url)]
+    return url, title, desc, body, crumbs
+
+
+def yado_page(y, images):
+    """紹介した宿のうち、候補のページが無い宿のページ（yado/<id>/）"""
+    url = f'{SITE_URL}yado/{y["id"]}/'
+    henro = "henro" in y["marks"]
+    parent = ("遍路宿", "../../henro/") if henro else ("紹介した宿", f'../../#{y["id"]}')
+    body = f'''<main class="wrap inn">
+  <p class="crumb"><a href="../../">宿の口コミ</a> ＞ <a href="{parent[1]}">{parent[0]}</a> ＞ {e(y["name"])}</p>
+  <p class="prnote">このページには、楽天アフィリエイトの広告（PR）のリンクがあります。</p>
+  {card(y, images, h="h1")}
+</main>'''
+    title = f'{y["name"]}のクチコミまとめ｜{y["pref"]}・{y["area"]}｜宿の口コミ'
+    rt = y["rating"]
+    desc = short(f'{y["lead"]}。{rt["source"]}のクチコミ{rt["count"]:,}件を読んで、良いところと合わない人がいそうな点をまとめました。')
+    crumbs = [("宿の口コミ", SITE_URL)] + ([("遍路宿", f"{SITE_URL}henro/")] if henro else []) + [(y["name"], url)]
+    return url, title, desc, body, crumbs
+
+
+def lastmod(dates, today):
+    """サイトマップの更新日: データに書いてある日付のうち、今日までで一番新しい日（毎日の作り直しの日付にしない）"""
+    ds = [d for d in dates if d and d <= today]
+    return max(ds) if ds else today
+
+
 def funnel(steps):
     top = steps[0][0]
     return "".join(
@@ -289,6 +402,9 @@ def build(out=os.path.join(ROOT, "_site")):
     images = load_images()
     today = datetime.datetime.now(JST).date().isoformat()
     yado_ids = {y["id"] for y in items}
+    cand_map, yado_path = inn_paths(prefs, items)
+    yado_by_no = {str(y["hotelNo"]): y for y in items if y.get("hotelNo")}
+    mods = {}   # URL → サイトマップの更新日
     if os.path.exists(out):
         shutil.rmtree(out)
     shutil.copytree(os.path.join(ROOT, "site"), out)
@@ -324,14 +440,18 @@ def build(out=os.path.join(ROOT, "_site")):
 <main class="wrap">
   <p class="count" id="count">紹介した宿 {len(items)}軒（追加した順）</p>
   <div id="list">
-{chr(10).join(card(y, images) for y in items)}
+{chr(10).join(card(y, images, more=yado_path[y["id"]]) for y in items)}
   </div>
   <p class="empty" id="empty" hidden>まだありません。「行ってみたい」を押すと、ここに集まります（このスマホの中だけに保存）。</p>
 </main>'''
     pages["index.html"] = layout(
         title="宿の口コミ｜クチコミを読んで見つけた田舎の宿・遍路宿", desc=DESC, url=SITE_URL, depth=0, body=body,
-        ld=json_ld("宿の口コミで紹介した宿", SITE_URL, [(y["name"], f'{SITE_URL}#{y["id"]}') for y in items]),
+        ld=json_ld("宿の口コミで紹介した宿", SITE_URL, [(y["name"], SITE_URL + yado_path[y["id"]]) for y in items]),
         tabs=tabs, current="top")
+
+    def more_href(c):   # 県のページ（1つ下の階層）から、その宿のページへ
+        no = str(c["hotelNo"])
+        return f'../{cand_map[no][0]}/h{no}/' if no in cand_map else ""
 
     # 県のページ
     for p in prefs:
@@ -346,7 +466,7 @@ def build(out=os.path.join(ROOT, "_site")):
             note = "".join(f"<p>{e(t)}</p>" for t in p.get("three_note", []))
             sections.append(f'<h3 class="area">行きたい宿の{len(three)}軒<span>{len(three)}軒</span></h3>'
                             + (f'<div class="threenote">{note}</div>' if note else "")
-                            + "".join(cand_card(c, images, yado_ids) for c in three))
+                            + "".join(cand_card(c, images, yado_ids, more_href(c)) for c in three))
             if len(three) < len(cands):
                 sections.append(f'<h3 class="area">ほかの候補<span>{len(cands) - len(three)}軒</span></h3>')
         rest = [c for c in cands if not c.get("three")]
@@ -355,7 +475,7 @@ def build(out=os.path.join(ROOT, "_site")):
             if not cs:
                 continue
             head = f'<h3 class="area">{e(a)}<span>{len(cs)}軒</span></h3>' if a else ""
-            sections.append(head + "".join(cand_card(c, images, yado_ids) for c in cs))
+            sections.append(head + "".join(cand_card(c, images, yado_ids, more_href(c)) for c in cs))
         n_first = p["funnel"][0][0]
         title = f'{p["pref"]}の田舎の宿｜{n_first:,}軒から{len(cands)}軒へ｜宿の口コミ'
         desc = f'{p["pref"]}の楽天トラベルの宿{n_first:,}軒から、評価・夕食・田舎らしさ・行き方で{len(cands)}軒に絞りました。どう探したかと、候補の宿の写真・評価・行き方。'
@@ -380,8 +500,12 @@ def build(out=os.path.join(ROOT, "_site")):
                 pages[f'{p["slug"]}/s{k}/index.html'] = stage_page(st, sd, f"{url}s{k}/", f"{url}og-s{k}.jpg")
         pages[f'{p["slug"]}/index.html'] = layout(
             title=title, desc=desc, url=url, depth=1, body=body, og=f"{url}og.jpg" if has_card else "",
-            ld=json_ld(f'{p["pref"]}の田舎の宿の候補', url, [(c["name"], f'{url}#h{c["hotelNo"]}') for c in cands]),
+            ld=json_ld(f'{p["pref"]}の田舎の宿の候補', url,
+                       [(c["name"], SITE_URL + more_href(c)[3:] if more_href(c) else f'{url}#h{c["hotelNo"]}') for c in cands],
+                       crumbs=[("宿の口コミ", SITE_URL), (p["pref"], url)]),
             tabs=tabs, current=p["slug"])
+        mods[url] = lastmod([p["checked"]] + [c["review"]["checked"] for c in cands if c.get("review")]
+                            + [y["added"] for y in items if y["id"] in {c.get("pick") for c in cands}], today)
 
     # 遍路宿のページ
     url = f"{SITE_URL}henro/"
@@ -391,14 +515,34 @@ def build(out=os.path.join(ROOT, "_site")):
   <p class="status">歩き遍路で泊まった宿や、道中の宿。宿を応援したいので、お客の少ないオフシーズンに紹介します。</p>
   <p class="prnote">このページには、楽天アフィリエイトの広告（PR）のリンクがあります。</p>
   <div id="list">
-{chr(10).join(card(y, images) for y in henro)}
+{chr(10).join(card(y, images, more="../" + yado_path[y["id"]]) for y in henro)}
   </div>
 </main>'''
     pages["henro/index.html"] = layout(
         title="四国の遍路宿｜宿の口コミ", desc="歩き遍路で泊まった宿や、道中の宿を、クチコミを読んで紹介します。宿を応援したいので、オフシーズンに。",
         url=url, depth=1, body=body,
-        ld=json_ld("四国の遍路宿", url, [(y["name"], f'{url}#{y["id"]}') for y in henro]),
+        ld=json_ld("四国の遍路宿", url, [(y["name"], SITE_URL + yado_path[y["id"]]) for y in henro],
+                   crumbs=[("宿の口コミ", SITE_URL), ("遍路宿", url)]),
         tabs=tabs, current="henro")
+    mods[url] = lastmod([y["added"] for y in henro] + [y["rating"]["checked"] for y in henro], today)
+
+    # 宿ごとのページ（検索対策）
+    by_slug = {p["slug"]: p for p in prefs}
+    for no, (slug, c) in cand_map.items():
+        y = yado_by_no.get(no)
+        u, t, d, b, cr = cand_page(by_slug[slug], c, y, images, cand_map)
+        pages[f"{slug}/h{no}/index.html"] = layout(
+            title=t, desc=d, url=u, depth=2, body=b, ld=json_ld("", u, [], crumbs=cr), tabs=tabs, current=slug)
+        mods[u] = lastmod([c["review"]["checked"], c["rating"]["checked"]] + ([y["added"], y["rating"]["checked"]] if y else []), today)
+    for y in items:
+        if not yado_path[y["id"]].startswith("yado/"):
+            continue
+        u, t, d, b, cr = yado_page(y, images)
+        pages[f'yado/{y["id"]}/index.html'] = layout(
+            title=t, desc=d, url=u, depth=2, body=b, ld=json_ld("", u, [], crumbs=cr), tabs=tabs,
+            current="henro" if "henro" in y["marks"] else "top")
+        mods[u] = lastmod([y["added"], y["rating"]["checked"]], today)
+    mods[SITE_URL] = lastmod(list(mods.values()) + [y["added"] for y in items], today)
 
     for path, page in pages.items():
         os.makedirs(os.path.dirname(os.path.join(out, path)) or out, exist_ok=True)
@@ -408,7 +552,7 @@ def build(out=os.path.join(ROOT, "_site")):
                          if p != "index.html" and not re.search(r"/s\d+/index\.html$", p)]
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+                + "".join(f"  <url><loc>{u}</loc><lastmod>{mods.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     return out
 
 
