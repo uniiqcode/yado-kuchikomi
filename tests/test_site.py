@@ -199,6 +199,51 @@ class TestInnPages(unittest.TestCase):
         self.assertIn('"BreadcrumbList"', page)
 
 
+class TestEnglish(unittest.TestCase):
+    """英語版（/en/。2026-12-16 瀬戸内海の島で試す）"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.out = build_site.build(os.path.join(tempfile.mkdtemp(), "_site"))
+
+    def read(self, path):
+        with open(os.path.join(self.out, path, "index.html"), encoding="utf-8") as f:
+            return f.read()
+
+    def test_every_inn_has_english_text(self):
+        import build_en
+        prefs = {p["slug"]: p for p in build_site.load_prefs()}
+        for en in build_en.load_en():
+            for c in prefs[en["slug"]]["candidates"]:
+                if not c.get("review"):
+                    continue
+                no = str(c["hotelNo"])
+                if no not in en["inns"]:   # 英語がまだ無い宿は英語版に出さない（公開を止めない）
+                    continue
+                t = en["inns"][no]
+                self.assertTrue(t["name"] or t.get("label"), no)
+                self.assertTrue(t["good"] and t["caveat"], no)
+                page = self.read(f'en/{en["slug"]}/h{no}')
+                self.assertIn('<html lang="en">', page)
+                self.assertIn(build_site.e(c["name"]), page)   # 日本語の名前も出す
+
+    def test_no_affiliate_links_or_rakuten_photos(self):
+        import glob
+        for f in glob.glob(os.path.join(self.out, "en", "**", "index.html"), recursive=True):
+            with open(f, encoding="utf-8") as fh:
+                page = fh.read()
+            self.assertNotIn("hb.afl.rakuten.co.jp", page)
+            self.assertNotIn("img.travel.rakuten.co.jp", page)
+            self.assertNotIn("{{", page)
+
+    def test_hreflang_both_ways(self):
+        ja = self.read("setouchi")
+        en = self.read("en/setouchi")
+        self.assertIn('hreflang="en" href="https://uniiqcode.com/yado-kuchikomi/en/setouchi/"', ja)
+        self.assertIn('hreflang="ja" href="https://uniiqcode.com/yado-kuchikomi/setouchi/"', en)
+        self.assertIn(">English</a>", ja)
+
+
 class TestXImage(unittest.TestCase):
     def test_rows_by_stage(self):
         import make_x_image

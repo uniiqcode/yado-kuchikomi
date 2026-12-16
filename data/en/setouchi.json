@@ -1,0 +1,360 @@
+{
+  "slug": "setouchi",
+  "title": "Small inns on the Seto Inland Sea islands",
+  "short": "Seto Inland Sea islands",
+  "written": "2026-12-16",
+  "intro": [
+    "Most guest reviews of Japan's small inns are written in Japanese, on Japanese booking sites. We read them for you.",
+    "We started from all 345 inns that Rakuten Travel (one of Japan's largest booking sites) lists on the islands of the Seto Inland Sea, leaving out Awaji Island. We kept inns with good ratings and a well-reviewed dinner, left out hotels, large and expensive places, and read the recent reviews of the 16 that were left.",
+    "For each inn you get what guests keep praising, what might not suit you, and how to get there. We summarise in our own words what three or more reviews say; we do not copy reviews."
+  ],
+  "funnel": [
+    "Inns on the Seto Inland Sea islands on Rakuten Travel (Awaji Island excluded)",
+    "Rated 4.0 or higher, 3+ reviews, latest review within 2 years",
+    "Hotels removed (ryokan, minshuku and pensions left)",
+    "Dinner rated 4.5 or higher",
+    "Large inns, glamping, dog-only inns and similar removed",
+    "Inns over ¥20,000 per person with two meals on weekdays removed",
+    "Google Maps rating 4.0+ checked, reviews read (one inn on Naruto's Ōge Island left out)"
+  ],
+  "before_you_book": [
+    "Tattoos: many Japanese inns do not allow tattoos in shared baths. Our sources do not say what these inns do. Ask the inn, or look for a private bath.",
+    "Payment: small inns may take cash only. We have not checked this.",
+    "English: we have not checked whether the staff speak English. A short message in simple English or Japanese, or a translation app, usually helps.",
+    "Meals: at a ryokan or minshuku, dinner and breakfast are usually served at a set time. If you arrive late, tell the inn in advance.",
+    "Ferries and buses: most of these inns are reached by ferry or by the Shimanami Kaido road. Boats can stop in bad weather. Check the timetable on the day."
+  ],
+  "areas": {
+    "しまなみ海道と芸予の島": "Shimanami Kaido and the Geiyo Islands",
+    "宮島・中島・笠戸島": "Miyajima, Nakajima and Kasado Island",
+    "瀬戸内海の東の島": "Islands of the eastern Seto Inland Sea"
+  },
+  "inns": {
+    "109177": {
+      "name": "Ryokan Sawaki",
+      "where": "Ōmishima Island, Imabari (Ehime)",
+      "lead": "Next to Ōyamazumi Shrine. Huge portions of local fish, served on a boat-shaped platter.",
+      "good": [
+        "Local Seto Inland Sea fish: sashimi straight from the tank, a boat-shaped sashimi platter, simmered and grilled fish, and the house nanbanzuke (fried fish marinated in vinegar). Almost every review praises the food.",
+        "The portions are very large. Several guests could not finish.",
+        "Breakfast is homemade with many small dishes.",
+        "Cheerful, chatty staff. Guests with children felt at home.",
+        "An old Shōwa-era building, but kept very clean. The rooms with their own bath and toilet have been renovated.",
+        "The inn drives guests to a seaside hot-spring facility nearby (Mare Grazia Ōmishima), with a discount and towels and shampoo to borrow.",
+        "Many guests are cycling the Shimanami Kaido. You can keep your bicycle indoors."
+      ],
+      "caveat": [
+        "The inn's own bath is small and old, and some found it lukewarm. Most guests go to the hot-spring facility.",
+        "The large rooms share a toilet and bath, and the corridors are cold in winter. You can choose a room with its own bath and toilet when booking.",
+        "It feels more like a family guesthouse (minshuku) than a ryokan, some say.",
+        "No 1- or 2-star reviews; only three 3-star ones."
+      ],
+      "solo": "Few solo reviews (one in the last 2 years: good fish and breakfast, would have liked more vegetables).",
+      "access": "Miyaura, Ōmishima. A few minutes' walk to Ōyamazumi Shrine, convenience store opposite. By car or bicycle on the Shimanami Kaido; buses from Fukuyama or Imabari (check connections)."
+    },
+    "14166": {
+      "name": "",
+      "label": "Ryokan on the Ōyamazumi Shrine approach",
+      "where": "Ōmishima Island, Imabari (Ehime)",
+      "lead": "A family inn on the shrine approach, known for simmered fish, with a plan for solo travellers.",
+      "good": [
+        "Seto Inland Sea fish cooked many ways: sashimi, the house simmered fish, salt-grilled fish and sea-bream rice. Almost every review praises the food.",
+        "Good breakfast; you grill your own dried fish.",
+        "Run by a family. Warm, kind staff who keep a comfortable distance and help with transport questions.",
+        "Old but well kept and clean.",
+        "Some plans include a ticket for the nearby seaside hot-spring facility (Mare Grazia Ōmishima), with a lift there and towels and shampoo.",
+        "Right by the shrine's torii gate; a convenience store and roadside station are within walking distance.",
+        "Many guests are cycling the Shimanami Kaido. The inn puts your bicycle in its garage."
+      ],
+      "caveat": [
+        "The building is unchanged since the Shōwa era. Several reviews call the rooms and facilities dated.",
+        "The room bath is an old unit bath: shower only, you cannot fill the tub. Guests bathe at the nearby facility.",
+        "It is in town on the shrine approach; no sea view from the rooms.",
+        "Older reviews (2016–2022) said the cheap plans were small; recent ones say the portions are large.",
+        "Eight 1- or 2-star reviews, all before April 2024. None in the last 2 years."
+      ],
+      "solo": "Many solo reviews (5 in the last 2 years). There is a plan that welcomes solo guests; they liked the food and the staff's easy distance.",
+      "access": "Miyaura, Ōmishima, by the torii of Ōyamazumi Shrine, near Ryokan Sawaki. By car or bicycle on the Shimanami Kaido; the Shimanami Liner bus from Fukuyama takes about an hour (check connections)."
+    },
+    "149158": {
+      "name": "Ryōri Ryokan Seto",
+      "where": "Hakata Island, Imabari (Ehime)",
+      "lead": "The fast tidal current of Funaori Strait runs right outside the window. Famous for deep-fried soft-shell crab.",
+      "good": [
+        "The big window looks straight onto Funaori Strait: racing tides, passing ships, sunrise and sunset. Almost every guest says they could watch it for hours (location rated 5.00).",
+        "The house speciality is deep-fried soft-shell crab. Many say they cannot eat it anywhere else and want to come back for it.",
+        "A fish feast: local sashimi, simmered and grilled fish, scallop rice cooked in a pot.",
+        "Only four rooms, so it is quiet. Dinner is served in your room (or the room next to it).",
+        "Old but clean and well kept. Kind hosts."
+      ],
+      "caveat": [
+        "Several guests found the seasoning too salty.",
+        "Almost all fish and few vegetables. Not for people who do not like fish.",
+        "The bath is not a hot spring: a large family-size bath that guests take turns using. Shared toilets without a bidet seat and a small washbasin (facilities rated 3.82).",
+        "No 1- or 2-star reviews; one 3-star (2018, did not like the seasoning)."
+      ],
+      "solo": "No solo reviews in the last 2 years (two in 2022, both loved the view of the current).",
+      "access": "Arizu, Hakata Island. A few minutes by car from the Hakata Island exit of the Shimanami Kaido, about 35 minutes by car from Imabari Station. Easiest by car."
+    },
+    "178305": {
+      "name": "",
+      "label": "Beachfront inn with three rooms (MITSUBACHI)",
+      "where": "Ōshima Island, Imabari (Ehime)",
+      "lead": "Steps from a sandy beach. Only three groups a night, with the sound of waves and the sunrise.",
+      "good": [
+        "The beach is right in front. From the big upstairs windows you see the sea, fall asleep to the waves, watch the sun rise straight ahead and see the stars at night. Almost every review says so.",
+        "Only three groups a day, so it is quiet. Several guests had the inn to themselves.",
+        "Careful, tasty cooking: seafood, sea-bream rice or mixed rice, a gentle breakfast. Meals are in a large tatami room, separated from other guests.",
+        "The owners are warm and help with sightseeing and cycling plans.",
+        "An old building, nicely renovated and clean.",
+        "In summer you can swim at the shallow beach in front and use the shower. Toys for children, good for families."
+      ],
+      "caveat": [
+        "No toilet or bath in the rooms; they are shared (the shared toilet has a bidet seat).",
+        "You lay out your own futon. Guests suggest bringing your own toiletries.",
+        "No 1- or 2-star reviews; one 3-star (2022)."
+      ],
+      "solo": "Few solo reviews (one in the last 2 years: happy with the quality and amount of food).",
+      "access": "Minamiura, Yoshiumi, Ōshima. About 5 minutes from the Ōshima-minami exit of the Shimanami Kaido, about 30 minutes by car from Imabari Station. Easiest by car."
+    },
+    "30920": {
+      "name": "Setouchisō",
+      "where": "Ōshima Island, Imabari (Ehime)",
+      "lead": "A homely inn with kotatsu tables and a Japanese garden. Sea-bream sashimi and simmered sea-bream head.",
+      "good": [
+        "A fish-centred dinner: sea-bream sashimi, simmered sea-bream head, sea-bream shabu-shabu, freshly fried tempura. Almost every review says it is good and plentiful. A proper breakfast too.",
+        "Old, but very many reviews mention how well kept and clean it is.",
+        "Smiling, kind hosts; it feels like home.",
+        "Many say the price with two meals is reasonable.",
+        "Rooms have a kotatsu (heated table). There is a well-tended Japanese garden.",
+        "On quiet days you may have the bath and dining room to yourself."
+      ],
+      "caveat": [
+        "The old-style screw locks on the room doors take some practice, several guests say.",
+        "Shared toilets and washbasins (some unisex). The bath is an enlarged home bath with few washing spots.",
+        "Not on the sea and no convenience store nearby. No sea view from the rooms.",
+        "One 1-star review in the last 2 years (2026, solo: few local ingredients, a lock that would not close, no air-conditioning in the corridor, not worth the price)."
+      ],
+      "solo": "Many solo reviews (5 in the last 2 years: liked the sea-bream sashimi and simmered head, clean futons; the one 1-star review was also solo).",
+      "access": "Hachiman, Yoshiumi, Ōshima, on a quiet road just off the main road. Bus from Imabari Station to \"Yoshiumi-chō Yakuba-mae\", then 5 minutes on foot. Easiest by car."
+    },
+    "144486": {
+      "name": "Minshuku Tomo",
+      "where": "Ōshima Island, Imabari (Ehime)",
+      "lead": "A family guesthouse facing the harbour. Deep-fried stonefish and sea-bream collar.",
+      "good": [
+        "A big, tasty fish dinner, according to almost every review: fresh sashimi, deep-fried stonefish (okoze, on the stonefish plan), deep-fried sea-bream collar, sea-bream rice, simmered local fish. Dinner is sometimes brought to your room.",
+        "The sea and harbour are right outside. Sea views, the sunrise straight ahead and stars at night. Nothing around, so it is quiet.",
+        "A family-run minshuku with friendly hosts. One guest had a forgotten item sent on straight away.",
+        "Many say it is good value.",
+        "Popular with cyclists and motorcyclists: covered bike parking and a washing machine you can use."
+      ],
+      "caveat": [
+        "The building and facilities are old. Several complaints about how clean the toilets and bath are (cleanliness 3.45, facilities 3.32, bath 3.39).",
+        "Shared toilets and bath; not a hot spring.",
+        "A little away from the Shimanami Kaido; satnav may send you onto a narrow mountain road. No shops or restaurants nearby, so buy food first if you book without meals.",
+        "One 1-star review in the last 2 years (November 2026: ordinary food, no fish at breakfast, noisy air-conditioner, washroom not clean) and two 3-star (upstairs toilet, bath)."
+      ],
+      "solo": "Very many solo reviews (12 in the last 2 years), mostly cyclists and motorcyclists happy with the size and taste of dinner. The two 3-star reviews were also solo.",
+      "access": "Tomoura, Miyakubo, Ōshima. The inn faces Tomoura Port. According to the inn: about 10 minutes by car from the Ōshima-kita exit, or about 20 minutes by high-speed boat (bound for Innoshima) from Imabari Port to Tomoura, then 1 minute on foot. The boat skips Tomoura in bad weather."
+    },
+    "30026": {
+      "name": "Inland Sea Resort Fespa",
+      "where": "Yuge Island, Kamijima (Ehime)",
+      "lead": "Sea views from every room. An island resort where drinks are included.",
+      "good": [
+        "Every room looks over the Seto Inland Sea. Almost every review mentions the sunrise, sunset and stars from the balcony.",
+        "New management since April 2026 made it all-inclusive: drinks and more are in the price. Many enjoyed the welcome pizza and drinks and the evening bar.",
+        "Good course dinner (including Iyo beef). Breakfast has many small dishes and sea-bream ochazuke.",
+        "A large bath, outdoor bath and sauna with sea views. Some rooms have their own outdoor jacuzzi.",
+        "Good toiletries (ReFa shampoo and hair dryer) and massage chairs."
+      ],
+      "caveat": [
+        "Several reviews say the baths and rooms were not cleaned well (no cleaning when the men's and women's baths switch, the morning bath, items left by earlier guests).",
+        "Many day visitors come for the bath, so the bath and dining area can be busy.",
+        "This is a resort hotel, not a small family inn.",
+        "One 2-star review in the last 2 years (October 2026: bath not cleaned at the switch). The 1-star reviews are from 2021 or earlier, before the change of management."
+      ],
+      "solo": "Some solo reviews (5 in the last 2 years). There are single rooms; solo guests liked the food and the all-inclusive style. The 2-star review was also solo.",
+      "access": "Yuge, Kamijima. An island on the Yumeshima Kaido, reached by boat from Innoshima and nearby islands (from Habu Port on Innoshima by ferry to Ikina Island, then about 10 minutes by car from Tateishi Port). Few shops nearby."
+    },
+    "166267": {
+      "name": "Onomichi Yasuragi no Yado Seesaw",
+      "where": "Mukaishima Island, Onomichi (Hiroshima)",
+      "lead": "Onomichi seen from across the water. Night views and an owner who loves to talk.",
+      "good": [
+        "From a hilltop on Mukaishima you see the Onomichi Channel and the whole town opposite. Almost every review praises the night view, which is reflected in the water on calm nights, and the passing boats.",
+        "The owner and staff are friendly and explain Onomichi's history, sights and cycling routes in detail. Very many reviews say so.",
+        "Homely dinner and breakfast, eaten with the view.",
+        "An old building, but clean with a well-kept garden. A small bath with a view.",
+        "Popular with cyclists: indoor bike parking, and the owner adjusts the saddle on rental bikes."
+      ],
+      "caveat": [
+        "From the ferry pier or car park you walk up a slope and stone steps. Several reviews say this is hard with weak legs or big luggage (the inn helps carry bags).",
+        "A wooden building over 60 years old. On the ground floor you hear footsteps from upstairs, several guests say.",
+        "Some cheaper Western-style rooms have no toilet or washbasin (shared). Rooms on the hill side have no sea view.",
+        "No 1- or 2-star reviews; the four 3-star ones are all from 2023 or earlier."
+      ],
+      "solo": "Some solo reviews (6 in the last 2 years: liked the view and the owner's kindness; cyclists too).",
+      "access": "Mukaishima, Onomichi. Walk from Onomichi Station to the small ferry, cross to Mukaishima (about 3 minutes), then walk up a slope and steps. By car, walk up from the car park."
+    },
+    "31391": {
+      "name": "Kyukamura Ōkunoshima",
+      "where": "Ōkunoshima Island, Takehara (Hiroshima)",
+      "lead": "The only place to stay on \"Rabbit Island\". Hot spring and glowing sea fireflies.",
+      "good": [
+        "Wild rabbits live all over the island, and this is its only inn. Almost every review says the best part is the evening and early morning, when the day visitors have gone and only guests are left with the rabbits.",
+        "Buffet dinner and breakfast with lots of choice: sashimi, sushi, Hiroshima dishes such as bishu-nabe (sake hot pot) and fried oysters, and dishes cooked in front of you.",
+        "The large bath is a hot spring, and one bath has a sea view.",
+        "Plenty to do: a night walk to see sea fireflies, a morning walk, rental bicycles, fishing (they will cook your catch for dinner) and a summer pool. Many things to borrow for children.",
+        "Sea and sunset views from the rooms. The island also has wartime ruins and a Poison Gas Museum, which many guests found a reason to think about peace."
+      ],
+      "caveat": [
+        "The building is old. Several reviews mention dust in corners and in the air-conditioner and insects in the lights.",
+        "The buffet can be crowded and run out of dishes; some found the staff businesslike.",
+        "Wild boars also live on the island; take care on night walks.",
+        "The inn does not sell rabbit food. Buy it at the shop at Tadanoumi Port, or bring vegetables.",
+        "One 2-star review in the last 2 years (November 2025: dishes ran out, ordinary taste, cleaning, not worth the price). The 1-star reviews are all from 2022 or earlier."
+      ],
+      "solo": "Many solo reviews (7 in the last 2 years). There is a solo plan; guests enjoyed the rabbits, hot spring and buffet. The two 3-star reviews were also solo.",
+      "access": "Ōkunoshima, Takehara. From Tadanoumi Station (JR Kure Line) walk to Tadanoumi Port, take the ferry (about 15 minutes), then the inn's free bus from the island pier (a few minutes)."
+    },
+    "134910": {
+      "name": "Miyajima Yamaichi Bekkan",
+      "where": "Miyajima, Hatsukaichi (Hiroshima)",
+      "lead": "A kappō (fine-dining) ryokan in front of the Miyajima ferry pier. Conger eel and oysters.",
+      "good": [
+        "Almost every review praises the kaiseki dinner: Miyajima's famous conger eel (anago) as sushi, sashimi, grilled and shabu-shabu, and an oyster course in winter. Each dish is brought while still hot.",
+        "Very many reviews say the landlady and staff are warm and chatty, and tell you about old Miyajima and where locals go (service rated 5.00).",
+        "One to three minutes' walk from the Miyajima pier, with a convenience store next door. They keep your luggage before check-in and after check-out (location rated 5.00).",
+        "An old building, but fresh flowers decorate the stairs and rooms, and it is clean.",
+        "There is a plan without breakfast, so you can visit Itsukushima Shrine early, before the crowds."
+      ],
+      "caveat": [
+        "No large shared bath; you use the unit bath in your room (bath rated 3.40). At times guests could use a bath at a nearby facility, but not always.",
+        "No lift; stairs up to the third floor. Not suitable if you have trouble walking, some say.",
+        "The doors close at 10 pm (curfew).",
+        "The only 1- or 2-star reviews are four from 2020 or earlier."
+      ],
+      "solo": "No solo reviews in the last 2 years (two in 2024, both happy with the food and service).",
+      "access": "Miyajima, Hatsukaichi. Ferry from Miyajimaguchi to Miyajima (about 10 minutes), then 1–3 minutes on foot from the pier."
+    },
+    "164687": {
+      "name": "THE BONDS (Nakajima)",
+      "where": "Nakajima Island, Matsuyama (Ehime)",
+      "lead": "A white sandy beach right in front. Italian food at an island inn.",
+      "good": [
+        "A white beach in front of the inn. From the shore behind it you see the Kutsuna Islands, the sunset and a sky full of stars. Almost every review talks about time spent doing nothing.",
+        "Excellent dinner (rated 5.00): now a course supervised by an Italian restaurant (it used to be known for sea-bream shabu-shabu). Breakfast is good too.",
+        "Renovated, clean interior. Reasonably priced for the island, some say.",
+        "Friendly hosts. Swimming in summer, and a base for fishing and cycling."
+      ],
+      "caveat": [
+        "It used to be a guesthouse: some rooms, including those upstairs, share a bath and toilet. The bath is booked in one-hour slots, and sound carries (bath rated 3.89).",
+        "No restaurants or convenience stores nearby. Book meals, or buy food before you come.",
+        "The people running the inn have changed several times, so older reviews (such as drinks with the owner couple) no longer apply.",
+        "One 2-star review in the last 2 years (October 2025: upstairs room with no bath or toilet, bath by reservation). One 1-star review in 2023."
+      ],
+      "solo": "Two solo reviews in the last 2 years (a handy base for exploring the Kutsuna Islands; loved the time on the beach behind the inn). Before 2023 it had many solo regulars.",
+      "access": "Nagashi, Nakajima, Matsuyama. Ferry or high-speed boat from Matsuyama's Takahama Port to Nakajima, close to Ōura and Kōnoura ports (about 10 minutes by bus plus a 5-minute walk). Some found the boat times hard to fit."
+    },
+    "144986": {
+      "name": "Kokumin Shukusha Ōshiro",
+      "where": "Kasado Island, Kudamatsu (Yamaguchi)",
+      "lead": "Sunsets over the sea and Kasado flounder. A public lodge with an outdoor bath on the island.",
+      "good": [
+        "The sea is visible from the rooms, the outdoor bath and the restaurant. Very many reviews praise the sunset over the water.",
+        "The speciality is Kasado flounder (hirame): sashimi, rice cooked in a pot, shabu-shabu, tempura. Dinner ends with a dessert buffet.",
+        "Rebuilt in 2016; clean inside, and many praise the staff.",
+        "The outdoor bath is a lukewarm (about 36°C) carbonated spring.",
+        "Many guests come back again and again."
+      ],
+      "caveat": [
+        "Many day visitors use the bath, so it is busy in the late afternoon (evening and morning are for overnight guests only).",
+        "Service can be uneven, some say (positive comments are far more common).",
+        "Some room types have no bath; you use the large bath. Check the room type.",
+        "The only 1-star review in the last 2 years says the reviewer pressed the wrong star."
+      ],
+      "solo": "Very many solo reviews (more than 10 in the last 2 years). Many solo guests stay in a Western-style twin room.",
+      "recent_en": "about 80 from the last 2 years",
+      "access": "Kasado Island, Kudamatsu. Most guests come by car (the sea is right across the bridge). About 12 minutes by car from Kudamatsu Station; ask the inn about a pick-up when you book."
+    },
+    "14167": {
+      "name": "Country Inn The White Marine",
+      "where": "Shōdoshima Island, Tonoshō (Kagawa)",
+      "lead": "A hilltop pension serving Italian food made from island produce.",
+      "good": [
+        "Dinner is an Italian course made with island ingredients. Almost every review says it is excellent: carpaccio of several fish, a choice of pasta, and olive-fed beef or local fish (such as a whole sea bream) as the main.",
+        "A generous breakfast with fruit and egg dishes.",
+        "A small pension run by one family for over 30 years. The owners are warm, chat with guests at dinner and take photos for them.",
+        "On a hill, with views of the sea and beach from the rooms and stars at night. Old but clean.",
+        "You can walk to the Angel Road sandbar. Discount tickets for a nearby day-use hot spring (Olive Onsen)."
+      ],
+      "caveat": [
+        "No large bath; rooms have a small unit bath (bath rated 3.94). The nearby hot spring closes at 9 pm, so go before dinner.",
+        "An old wooden building. Several reviews mention problems with drains, hot water, toilet noise and air-conditioner noise.",
+        "Run by a family of three, so dinner and breakfast are at set times.",
+        "One 2-star review in the last 2 years (June 2026: slow shower drain, not enough towels). No 1-star reviews."
+      ],
+      "solo": "No solo reviews in the last 2 years (two before 2024: excellent food, room facilities could be better).",
+      "access": "Tonoshō, Shōdoshima, on a hill about 10 minutes by car from Tonoshō Port (or bus about 16 minutes, then a 7-minute uphill walk). Angel Road and a supermarket are within walking distance."
+    },
+    "176951": {
+      "name": "Pension Mikan no Sato",
+      "where": "Kakui Island, Bizen (Okayama)",
+      "lead": "On a hill above the Hinase islands. A place to do nothing at all.",
+      "good": [
+        "Every room looks over the sea and the Hinase Islands. Almost every review mentions the sunrise, sunset, stars and the lights of the oyster rafts at night, and a quiet broken only by waves and insects (location rated 5.00).",
+        "New owners since late 2024, a friendly couple who are fun to talk with.",
+        "Good food: sashimi and chicken sukiyaki hot pot for dinner, Hinase oysters in winter, a Western breakfast.",
+        "An old pension, nicely renovated and clean. Goats, hammocks, play equipment for children and a path down to the shore — easy to spend time doing nothing."
+      ],
+      "caveat": [
+        "Nothing nearby. Some guests wondered if they were on the right road.",
+        "A small pension; do not expect ryokan-style service.",
+        "The 1-star (2022) and 2-star (2024) reviews are from before the change of owners."
+      ],
+      "solo": "Many solo reviews (5 in the last 2 years: loved the view, the quiet and talking with the owners; some came by motorbike).",
+      "access": "Hinase, Bizen. Kakui Island is linked to Hinase by bridge; the inn is on a hill on the island. About 5 minutes by car from Hinase Station, with a pick-up."
+    },
+    "151051": {
+      "name": "",
+      "label": "Fishmonger's inn on Maejima Island",
+      "where": "Maejima Island, Setouchi (Okayama)",
+      "lead": "An island inn run by a fishmonger. Reached by ferry from Ushimado.",
+      "good": [
+        "The owner is a fishmonger, and fish from Ushimado keeps coming: sashimi, salt-grilled, simmered, tempura, hot pot. Almost every review says it is fresh, hot and more than you can eat. Oysters in winter, and a blue-crab plan.",
+        "A big, tasty breakfast too.",
+        "Old but spacious, clean rooms. Some guests had a separate wing or two rooms, and felt they had the inn to themselves.",
+        "The calm of Maejima, a short ferry ride from Ushimado. You barely meet a person or a car, and you can see the sea."
+      ],
+      "caveat": [
+        "The bath is a large family-size bath, not a hot spring (bath rated 3.40).",
+        "Several guests could not finish the food.",
+        "Old and simple: rooms without locks or a fridge, and stairs to the bath and a deep tub that older guests found hard.",
+        "One 1-star review in September 2022 (room without a lock, waiting, bland food, bath only once at a set time). No 3-star or lower in the last 2 years."
+      ],
+      "solo": "Some solo stays (one in the last 2 years, a guest in their 70s who found the food too much).",
+      "access": "Ushimado, Setouchi (Maejima Island). Ferry from Ushimado Port to Maejima, then about 10 minutes by car (ask the inn about a pick-up). Narrow mountain roads on the island."
+    },
+    "38424": {
+      "name": "Maejima Minshuku Ofukuro no Ie",
+      "where": "Maejima Island, Setouchi (Okayama)",
+      "lead": "A homely family guesthouse on Maejima. Sea bream in sweet-and-sour sauce is the house dish.",
+      "good": [
+        "Only three reviews can be read (May, July and October 2026). All three praise dinner, especially the house sea bream in sweet-and-sour sauce.",
+        "A minshuku on Maejima off Ushimado. Sea views from the upstairs rooms, a sky full of stars, and the sound of bush warblers and cicadas.",
+        "A couple's homely welcome.",
+        "Better equipped than most minshuku: a fairly large bath and several washbasins."
+      ],
+      "caveat": [
+        "Only 3 of its 27 reviews can be read. The bath is rated a low 3.67 (not a hot spring).",
+        "A 4-star review (May 2026) says trees now block the sea view, it is pricey for a minshuku and breakfast is ordinary.",
+        "Yukata and bath towels are rented.",
+        "No 3-star or lower reviews."
+      ],
+      "solo": "Two of the three readable reviews are solo (a business trip in May 2026, and October).",
+      "access": "Ushimado, Setouchi (Maejima Island). From JR Oku Station, about 25 minutes by bus or taxi to Ushimado Port, then about 5 minutes by ferry. How to get from the port to the inn: check with the inn."
+    }
+  }
+}
