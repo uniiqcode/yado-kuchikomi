@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_cards  # noqa: E402
+import build_en  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://uniiqcode.com/yado-kuchikomi/"   # 正式な URL（seo-uniiqcode スキル）
@@ -292,7 +293,7 @@ def inn_paths(prefs, items):
     候補の宿は、クチコミのまとめがあるものだけ（中身の薄いページを作らない）。同じ宿が2つの県にあれば、先に調べた県に1つだけ。
     紹介した宿は、同じ宿の候補のページがあればそれを使い、無ければ yado/<id>/。"""
     cand = {}
-    for p in sorted(prefs, key=lambda p: p["checked"]):
+    for p in sorted(prefs, key=lambda p: (p["checked"], p["slug"])):   # 同じ日なら slug の順（毎回同じ結果に）
         for c in p["candidates"]:
             no = str(c["hotelNo"])
             if c.get("review") and no not in cand:
@@ -544,10 +545,25 @@ def build(out=os.path.join(ROOT, "_site")):
         mods[u] = lastmod([y["added"], y["rating"]["checked"]], today)
     mods[SITE_URL] = lastmod(list(mods.values()) + [y["added"] for y in items], today)
 
+    # 英語版（/en/）。日本語の同じページと hreflang で結び、日本語のページの上の並びに「English」
+    en_pages, en_mods, pairs = build_en.build_en(site_url=SITE_URL, prefs=prefs, cand_map=cand_map,
+                                                 today=today, lastmod=lastmod)
+    for ja_url, en_url in pairs.items():
+        path = ja_url[len(SITE_URL):] + "index.html"
+        depth = path.count("/")
+        alt = (f'<link rel="alternate" hreflang="ja" href="{ja_url}">\n'
+               f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
+               f'<link rel="alternate" hreflang="x-default" href="{ja_url}">\n</head>')
+        en_rel = "../" * depth + en_url[len(SITE_URL):]
+        pages[path] = (pages[path].replace("</head>", alt, 1)
+                       .replace("</nav></div>", f'<a href="{en_rel}" hreflang="en" lang="en">English</a></nav></div>', 1))
+    pages.update(en_pages)
+    mods.update(en_mods)
+
     for path, page in pages.items():
         os.makedirs(os.path.dirname(os.path.join(out, path)) or out, exist_ok=True)
         with open(os.path.join(out, path), "w", encoding="utf-8") as f:
-            f.write(page.replace("{{UPDATED}}", jp_date(today)))
+            f.write(page.replace("{{UPDATED}}", jp_date(today)).replace("{{UPDATED_EN}}", build_en.en_date(today)))
     urls = [SITE_URL] + [f"{SITE_URL}{p.rsplit('/', 1)[0]}/" for p in pages
                          if p != "index.html" and not re.search(r"/s\d+/index\.html$", p)]
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
