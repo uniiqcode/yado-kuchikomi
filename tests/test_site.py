@@ -142,6 +142,63 @@ class TestBuild(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(out, "henro", "index.html")))
 
 
+class TestInnPages(unittest.TestCase):
+    """宿ごとのページ（検索対策。2026-12-16）"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.out = build_site.build(os.path.join(tempfile.mkdtemp(), "_site"))
+        cls.prefs = build_site.load_prefs()
+        cls.items = build_site.load()
+        cls.cand, cls.yado = build_site.inn_paths(cls.prefs, cls.items)
+        with open(os.path.join(cls.out, "sitemap.xml"), encoding="utf-8") as f:
+            cls.sitemap = f.read()
+
+    def read(self, path):
+        with open(os.path.join(self.out, path, "index.html"), encoding="utf-8") as f:
+            return f.read()
+
+    def test_reviewed_candidates_have_a_page(self):
+        for p in self.prefs:
+            for c in p["candidates"]:
+                no = str(c["hotelNo"])
+                if not c.get("review"):
+                    continue
+                path = f"{self.cand[no][0]}/h{no}/"
+                page = self.read(path)
+                self.assertIn(f'<h1 class="ph1">{build_site.e(c["name"])}</h1>', page)
+                self.assertIn(f'rel="canonical" href="{build_site.SITE_URL}{path}"', page)
+                self.assertIn("PR（楽天アフィリエイト）" if c["link"] else "楽天トラベルで見る", page)
+                self.assertIn("広告（PR）", page)
+                self.assertNotIn('name="robots"', page)
+                self.assertIn(f"<loc>{build_site.SITE_URL}{path}</loc>", self.sitemap)
+                self.assertLessEqual(page.count('class="ph"'), 1, f"{c['name']}: 写真が2回出ている")
+
+    def test_one_page_per_hotel(self):
+        locs = [l for l in self.sitemap.split("<loc>")[1:]]
+        self.assertEqual(len(locs), len(set(locs)))
+
+    def test_introduced_inns_have_a_page(self):
+        for y in self.items:
+            path = self.yado[y["id"]]
+            self.assertIn(build_site.e(y["name"]), self.read(path))
+            self.assertIn(f"<loc>{build_site.SITE_URL}{path}</loc>", self.sitemap)
+
+    def test_no_stage_pages_in_sitemap(self):
+        self.assertNotRegex(self.sitemap, r"/s\d+/</loc>")
+
+    def test_lastmod_not_in_future(self):
+        import re
+        today = build_site.datetime.datetime.now(build_site.JST).date().isoformat()
+        for d in re.findall(r"<lastmod>([^<]+)</lastmod>", self.sitemap):
+            self.assertLessEqual(d, today)
+
+    def test_breadcrumbs(self):
+        no = next(iter(self.cand))
+        page = self.read(f"{self.cand[no][0]}/h{no}/")
+        self.assertIn('"BreadcrumbList"', page)
+
+
 class TestXImage(unittest.TestCase):
     def test_rows_by_stage(self):
         import make_x_image
