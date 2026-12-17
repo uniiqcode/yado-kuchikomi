@@ -1,5 +1,7 @@
 # 英語版（/en/）
 
+> **2026-12-17: この英語版は片付けた。** 英語版は別のサイト Inns Japanese Love（`https://innsjapaneselove.com/`、リポジトリ `uniiqcode/innsjapaneselove`）に移した（人の決定）。理由: Booking.com などのリンクを付けるなら、楽天のリンクのあるこのサイトと分ける（あふぃの点検、affiliate-ops `docs/future/inbound.md` の 2026-12-16）。海外の人は県ではなく場所で探すので、新しいサイトは場所で分ける。`/en/` のページ・`scripts/build_en.py`・`data/en/`・日本語のページの「English」と hreflang を消した。古い `/en/` の URL は 404 になる（新しいサイトへは送らない）。下は当時の記録として残す
+
 2026-12-16 に始めた。人の決定: SEO の強化のあと、可能性は低いものの英語版も作る。**まず1つの県（特集「瀬戸内海の島」）で試す。宿のリンクは無しで始め、反応を見てから Agoda などに登録する。** 背景と、外国の人が気にすることは affiliate-ops の `docs/future/inbound.md`。
 
 ## つくり
